@@ -1,0 +1,153 @@
+{
+  "Navbar": {
+    "home": "Accueil",
+    "projects": "Projets",
+    "blog": "Blog",
+    "contact": "Contact",
+    "talk": "Parlons-en",
+    "switch": "Deutsch",
+    "language": "Changer la langue",
+    "french": "Français",
+    "german": "Allemand"
+  },
+  "Hero": {
+    "badge": "Développeur · Full-stack · Web",
+    "titleStart": "La",
+    "transformation": "transformation",
+    "titleMiddle": "de vos idées en expériences web",
+    "modern": "modernes",
+    "description": "Développeur full-stack spécialisé dans la création d’applications web rapides, interactives et adaptées à vos besoins.",
+    "projects": "Voir mes projets",
+    "contact": "Me contacter",
+    "imageAlt": "Illustration de développeur"
+  },
+  "Projects": {
+    "eyebrow": "Mes réalisations",
+    "title": "Projets",
+    "selected": "sélectionnés",
+    "site": "Voir le site",
+    "code": "Code source",
+    "more": "Envie de voir davantage de réalisations ?",
+    "description": "Explorez l'intégralité de mes travaux, projets open-source et expérimentations techniques.",
+    "note": "* Certains projets étant soumis à des clauses de confidentialité ou privés, ils ne sont pas répertoriés ici.",
+    "all": "Découvrir tous les projets"
+  },
+  "About": {
+    "eyebrow": "À propos de moi",
+    "title": "Passionné par la tech, orienté",
+    "performance": "performance",
+    "description": "Mon objectif est de concevoir des architectures applicatives solides et de créer des interfaces fluides. J'allie logique backend rigoureuse et esthétique frontend moderne.",
+    "stats": [
+      "Projets terminés",
+      "Ans d'expérience",
+      "Technologies maîtrisées",
+      "Engagement"
+    ],
+    "journey": "Mon parcours",
+    "experience": "Expérience du terrain",
+    "roles": [
+      "Développeur Full-Stack Freelance",
+      "Développeur Frontend & Design",
+      "Etudiant en Informatique Appliquée"
+    ],
+    "companies": [
+      "Projets indépendants",
+      "École de Formation des cadres, Tunis, Tunisie.",
+      "Université de Sciences Appliquées de Bochum, Bochum, Allemagne."
+    ],
+    "descriptions": [
+      "Conception et déploiement d'applications web modernes, intégration d'API et optimisation des performances UI/UX.",
+      "Création d'interfaces utilisateur interactives et dynamiques.",
+      " Études approfondies en informatique appliquée, couvrant les bases de la programmation, les structures de données et les algorithmes."
+    ],
+    "present": "2025 - Présent"
+  },
+  "BusinessCTA": {
+    "title": "Un projet en tête ?",
+    "action": "Parlons-en maintenant",
+    "description": "Prenez un premier rendez-vous de cadrage gratuit pour échanger sur vos problématiques techniques, l'architecture de votre future plateforme et planifier les étapes du développement.",
+    "contact": "Contactez-moi"
+  },
+  "Blog": {
+    "eyebrow": "Partage de connaissances",
+    "title": "Un blog pour les curieux du web",
+    "description": "Articles, tutoriels et réflexions sur le développement web et les infrastructures numériques.",
+    "readTime": "{minutes} min de lecture",
+    "read": "Lire l'article",
+    "comingTitle": "Une plateforme de blog complète arrive bientôt",
+    "coming": "Je prépare une section dédiée aux réflexions techniques et tutoriels approfondis.",
+    "aiTitle": "Le rôle de l'IA dans le développement web et le génie logiciel",
+    "aiDescription": "L'intelligence artificielle décuple le potentiel des ingénieurs. Intégrer les modèles LLM et automatiser les pipelines devient une compétence stratégique."
+  },
+  "Contact": {
+    "eyebrow": "Contact",
+    "title": "Votre message compte pour moi...",
+    "description": "Une question, une proposition de collaboration ou simplement envie de saluer ? N'hésitez pas à m'envoyer un message. Je vous répondrai rapidement.",
+    "work": "Travaillons ensemble",
+    "name": "Nom",
+    "namePlaceholder": "Votre nom",
+    "email": "E-mail",
+    "emailPlaceholder": "votre@email.com",
+    "subject": "Objet",
+    "subjectPlaceholder": "Sujet de votre message",
+    "message": "Message",
+    "messagePlaceholder": "Votre message ici...",
+    "sending": "Envoi en cours...",
+    "send": "Envoyer le message",
+    "success": "Message envoyé !",
+    "thanks": "Merci, je traiterai votre demande sous peu.",
+    "error": "Une erreur est survenue. Veuillez réessayer."
+  },
+  "Footer": {
+    "navigation": "Navigation",
+    "home": "Accueil",
+    "projects": "Projets",
+    "blog": "Blog",
+    "networks": "Réseaux",
+    "legal": "Légal",
+    "about": "À propos",
+    "privacy": "Confidentialité",
+    "description": "Conception d'applications web modernes et performantes. Développeur full-stack spécialisé dans Next.js et React.",
+    "copyright": "Tous droits réservés.",
+    "top": "Retour en haut"
+  },
+  "ProjectPage": {
+    "eyebrow": "Portfolio complet",
+    "title": "Tous mes projets",
+    "all": "Tous",
+    "site": "Site",
+    "code": "Code"
+  },
+  "Privacy": {
+    "title": "Politique de confidentialité",
+    "updated": "Dernière mise à jour : Juin 2026",
+    "intro": "La présente politique informe les utilisateurs de la manière dont leurs données personnelles sont collectées et traitées.",
+    "collection": "Dans le cadre du formulaire de contact, votre nom, votre adresse e-mail et le contenu de votre message peuvent être collectés uniquement pour répondre à vos demandes.",
+    "hosting": "Ce site est hébergé par une plateforme conforme aux normes de sécurité et de confidentialité en vigueur."
+  },
+  "Article": {
+    "notFound": "Article introuvable",
+    "back": "Retour au blog"
+  },
+  "Articles": {
+    "cleanTitle": "L'art du clean code en architecture logicielle",
+    "cleanExcerpt": "Découvrez les principes pour structurer vos projets web de manière évolutive, lisible et facile à maintenir.",
+    "nextTitle": "Pourquoi Next.js est devenu un standard du web moderne",
+    "nextExcerpt": "Analyse des performances, du rendu côté serveur et du référencement intégrés à Next.js.",
+    "cleanIntro": "Écrire du code qui fonctionne est à la portée de tous. Écrire du code durable et agréable à lire demande de la méthode.",
+    "cleanP1": "La première règle du Clean Code est la lisibilité. Choisissez des noms de variables et de fonctions explicites et évitez les abréviations obscures.",
+    "cleanP2": "Le principe de responsabilité unique est crucial : une fonction ou un composant doit faire une seule chose. Si une fonction s'allonge, découpez-la.",
+    "cleanP3": "En isolant la logique métier des frameworks, votre application pourra évoluer sans réécriture complète à chaque changement technique.",
+    "nextIntro": "Next.js s'est imposé comme un outil incontournable pour construire des applications React de production. Voici pourquoi.",
+    "nextP1": "Next.js propose plusieurs modes de rendu. Avec le rendu côté serveur, le navigateur reçoit du HTML prêt à afficher, ce qui accélère le chargement initial.",
+    "nextP2": "Cette approche aide aussi le référencement : les moteurs de recherche peuvent indexer le contenu rendu côté serveur.",
+    "nextP3": "L'App Router organise le code avec des routes basées sur les dossiers et optimise les images, les polices et les scripts.",
+    "software": "Architecture logicielle",
+    "nextjs": "Développement web",
+    "readTime": "{minutes} min de lecture"
+  },
+  "Site": {
+    "title": "Mando Elie | Développeur Full-Stack",
+    "description": "Portfolio de développeur full-stack spécialisé dans Next.js et React."
+  }
+}

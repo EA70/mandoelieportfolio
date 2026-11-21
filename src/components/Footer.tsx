@@ -1,22 +1,24 @@
-"use client";
+﻿"use client";
 
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowUp } from "lucide-react";
 import { FaLinkedin, FaGithub, FaTwitter } from "react-icons/fa6";
+import { useTranslations } from "next-intl";
 
 export default function Footer() {
+  const t = useTranslations("Footer");
   const footerSections = [
     {
-      title: "Navigation",
+      title: t("navigation"),
       links: [
-        { name: "Accueil", href: "/" },
-        { name: "Projets", href: "/#projects" },
-        { name: "À propos", href: "/#about" },
-        { name: "Blog", href: "/#blog" },
+        { name: t("home"), href: "/" },
+        { name: t("projects"), href: "/projets" },
+        { name: t("about"), href: "/#about" },
+        { name: t("blog"), href: "/#blog" },
       ],
     },
     {
-      title: "Réseaux",
+      title: t("networks"),
       links: [
         { name: "GitHub", href: "https://github.com/EA70" },
         { name: "LinkedIn", href: "https://www.linkedin.com/in/elie-mando-110a11108/" },
@@ -24,9 +26,9 @@ export default function Footer() {
       ],
     },
     {
-      title: "Légal",
+      title: t("legal"),
       links: [
-        { name: "Confidentialité", href: "/confidentialite" },
+        { name: t("privacy"), href: "/confidentialite" },
       ],
     },
   ];
@@ -42,16 +44,16 @@ export default function Footer() {
         {/* Grille principale */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-12">
           
-          {/* Bloc de gauche (Logo + Description + Réseaux) */}
+          {/* Bloc de gauche (Logo + Description + RÃ©seaux) */}
           <div className="lg:col-span-5 space-y-6">
             <Link href="/" className="text-2xl font-black text-blue-500 tracking-tight">
               Mando Elie
             </Link>
             <p className="text-slate-400 font-medium my-5 text-sm leading-relaxed max-w-sm">
-              Conception d'applications web modernes et performantes. Développeur full-stack spécialisé dans l'écosystème Next.js et React.
+              {t("description")}
             </p>
             
-            {/* Icônes Réseaux Sociaux (Bas de l'image) */}
+            {/* IcÃ´nes RÃ©seaux Sociaux (Bas de l'image) */}
             <div className="flex items-center gap-4 ">
               <a 
                 href="https://github.com/EA70" 
@@ -77,7 +79,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Liens à droite (Colonnes dynamiques) */}
+          {/* Liens Ã  droite (Colonnes dynamiques) */}
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
             {footerSections.map((section) => (
               <div key={section.title} className="space-y-4">
@@ -102,15 +104,16 @@ export default function Footer() {
 
         </div>
 
-        {/* Ligne inférieure de Copyright (Bas absolu de ton image) */}
+        {/* Ligne infÃ©rieure de Copyright (Bas absolu de ton image) */}
         <div className="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs font-medium text-slate-500 text-center sm:text-left">
-            &copy; {new Date().getFullYear()} Mandoelie. Tous droits réservés.
+            &copy; {new Date().getFullYear()} Mandoelie. {t("copyright")}
           </p>
           
           {/* Bouton retour en haut fluide */}
           <button
             onClick={scrollToTop}
+            aria-label={t("top")}
             className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-blue-400 transition-colors group"
           >
              

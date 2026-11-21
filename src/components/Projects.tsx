@@ -1,46 +1,20 @@
-"use client";
+﻿"use client";
 
-import { motion, Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
-import { AdIcon, ArrowUpRight } from "lucide-react";
-
-// On définit proprement la structure d'un projet pour TypeScript
-interface Project {
-  id: number;
-  title: string;
-  description: string;
-  tags: string[];
-  image: string;
-  liveUrl: string;
-  githubUrl?: string;
-}
-
-const projectsData: Project[] = [
-  {
-    id: 1,
-    title: "bookVault",
-    description:
-      "Une plateforme digitale moderne dédiée aux passionnés de lecture. Permet de gérer sa bibliothèque personnelle, de découvrir de nouvelles œuvres et de partager des avis au sein d'une communauté active.",
-    tags: [ "Tailwind CSS", "Node.js", "Express", "React", "PostgreSQL"],
-    image: "/bookvault.png",  
-    liveUrl: "https://bookvault-two.vercel.app/", 
-    githubUrl: "https://github.com/EA70/bookvault",
-  },
-  {
-    id: 2,
-    title: "Clément Anguandia",
-    description:
-      "Portfolio de professionnel en cybersécurité, mettant en avant ses compétences, projets et réalisations dans le domaine de la sécurité informatique.",
-    tags: [ "Tailwind CSS", "Next.js", "TypeScript"],
-    image: "/accessroot.png",  
-    liveUrl: "https://root-access-portfolio.vercel.app/", 
-    githubUrl: "https://github.com/EA70/root_access_portfolio",
-  },
-];
+import { Link } from "@/i18n/navigation";
+import { ArrowUpRight } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import projectsData from "@/data/projects.json";
 
 export default function Projects() {
-  const cardVariants: Record<string, any> = {
+  const t = useTranslations("Projects");
+  const locale = useLocale() as "fr" | "de";
+  const localizedProjects = projectsData.filter((project) => project.featured).map((project) => ({
+    ...project,
+    description: project.description[locale],
+  }));
+  const cardVariants: Variants = {
     hidden: { opacity: 0, y: 50 },
     visible: {
       opacity: 1,
@@ -52,19 +26,19 @@ export default function Projects() {
   return (
     <section id="projects" className="pt-12 bg-white ">
       <div className="max-w-5xl mx-auto px-6">
-        {/* En-tête de la section */}
+        {/* En-tÃªte de la section */}
         <div className="mb-16">
           <span className="text-xs font-bold uppercase tracking-widest text-blue-600 block mb-3">
-            Mes Réalisations
+            {t("eyebrow")}
           </span>
           <h2 className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">
-            Projets <span className="text-blue-600">sélectionnés</span>
+            {t("title")} <span className="text-blue-600">{t("selected")}</span>
           </h2>
         </div>
 
         {/* Liste des projets */}
         <div className="flex flex-col gap-24">
-          {projectsData.map((project, index) => {
+          {localizedProjects.map((project, index) => {
             const isEven = index % 2 === 0;
 
             return (
@@ -78,9 +52,8 @@ export default function Projects() {
               >
                 {/* Contenu Texte du Projet */}
                 <div
-                  className={`lg:col-span-5 flex flex-col ${
-                    isEven ? "lg:order-first" : "lg:order-last"
-                  }`}
+                  className={`lg:col-span-5 flex flex-col ${isEven ? "lg:order-first" : "lg:order-last"
+                    }`}
                 >
                   <h3 className="text-2xl font-bold text-gray-900 mb-4 tracking-tight">
                     {project.title}
@@ -105,16 +78,20 @@ export default function Projects() {
                   <div className="flex items-center gap-4">
                     <Link
                       href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 bg-blue-600 text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded hover:bg-blue-700 transition-all active:scale-95"
                     >
-                      Voir le site <ArrowUpRight size={16} />
+                      {t("site")} <ArrowUpRight size={16} />
                     </Link>
                     {project.githubUrl && (
                       <Link
                         href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 border border-gray-200 text-gray-600 text-xs sm:text-sm font-semibold px-5 py-3 rounded hover:bg-gray-50 transition-all active:scale-95"
                       >
-                        Code source
+                        {t("code")}
                       </Link>
                     )}
                   </div>
@@ -146,15 +123,12 @@ export default function Projects() {
           >
             <div className="space-y-2">
               <h4 className="text-xl font-black text-gray-900 tracking-tight">
-                Envie de voir davantage de réalisations ?
+                {t("more")}
               </h4>
               <p className="text-gray-500 font-medium text-sm max-w-lg mx-auto">
-                Explorez l'intégralité de mes travaux, projets open-source et
-                expérimentations techniques.
+                {t("description")}
                 <span className="block mt-2 italic text-xs text-gray-400">
-                  * Note : Certains projets étant soumis à des clauses de
-                  confidentialité ou étant privés, ils ne sont pas répertoriés
-                  dans cette liste.
+                  {t("note")}
                 </span>
               </p>
             </div>
@@ -163,7 +137,7 @@ export default function Projects() {
               href="/projets"
               className="inline-flex items-center gap-2 bg-gray-900 text-white font-bold text-sm px-8 py-3.5 rounded hover:bg-black transition-all active:scale-95 shadow-lg shadow-gray-200"
             >
-              Découvrir tous les projets <ArrowUpRight size={16} />
+              {t("all")} <ArrowUpRight size={16} />
             </Link>
           </motion.div>
         </div>

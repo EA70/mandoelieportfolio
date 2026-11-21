@@ -1,9 +1,10 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowUpRight, Clock } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 
 interface Post {
   id: number;
@@ -16,22 +17,25 @@ interface Post {
 }
 
 export default function BlogSection() {
+  const t = useTranslations("Blog");
+  const articleText = useTranslations("Articles");
+  const locale = useLocale();
   const posts: Post[] = [
     {
       id: 1,
-      title: "L'art du clean code en architecture logicielle",
-      excerpt: "Découvrez les principes fondamentaux pour structurer vos projets web de manière scalable, lisible et facilement maintenable sur le long terme.",
-      date: "24 Juin 2026",
-      readTime: "5 min de lecture",
+      title: articleText("cleanTitle"),
+      excerpt: articleText("cleanExcerpt"),
+      date: new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(new Date("2026-06-24T12:00:00")),
+      readTime: t("readTime", { minutes: 5 }),
       image: "/architectureLogiciel.jpg",  
       slug: "clean-code-architecture",
     },
     {
       id: 2,
-      title: "Pourquoi Next.js est devenu le standard du web moderne",
-      excerpt: "Analyse approfondie des performances, du Server-Side Rendering (SSR) et de l'optimisation SEO native qui font la force de Next.js.",
-      date: "18 Juin 2026",
-      readTime: "4 min de lecture",
+      title: articleText("nextTitle"),
+      excerpt: articleText("nextExcerpt"),
+      date: new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(new Date("2026-06-18T12:00:00")),
+      readTime: t("readTime", { minutes: 4 }),
       image: "/nextjs.png", 
       slug: "pourquoi-nextjs-standard",
     },
@@ -41,7 +45,7 @@ export default function BlogSection() {
     <section id="blog" className="py-24 bg-white overflow-hidden">
       <div className="max-w-5xl mx-auto px-6">
         
-        {/* En-tête centré (Style de la maquette) */}
+        {/* En-tÃªte centrÃ© (Style de la maquette) */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -49,13 +53,13 @@ export default function BlogSection() {
         >
           <div className="text-center max-w-2xl mx-auto mb-20">
             <span className="text-xs font-bold uppercase tracking-widest text-blue-600 block mb-3">
-              Partage de connaissances
+              {t("eyebrow")}
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight leading-tight">
-              Un <span className="text-blue-600">Blog</span> est pour les indies...
+              {t("title")}
             </h2>
             <p className="text-gray-500 font-medium text-sm sm:text-base mt-4 leading-relaxed">
-              Articles, tutoriels et réflexions sur les coulisses du développement web et la gestion d'infrastructures numériques.
+              {t("description")}
             </p>
           </div>
         </motion.div>
@@ -83,7 +87,7 @@ export default function BlogSection() {
                 />
               </div>
 
-              {/* Métadonnées (Date & Temps de lecture) */}
+              {/* MÃ©tadonnÃ©es (Date & Temps de lecture) */}
               <div className="flex items-center gap-4 text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">
                 <span>{post.date}</span>
                 <span className="w-1 h-1 rounded-full bg-gray-300" />
@@ -106,7 +110,7 @@ export default function BlogSection() {
                 href={`/blog/${post.slug}`}
                 className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 mt-auto group-hover:underline"
                 >
-                Lire l'article <ArrowUpRight size={14} />
+                {t("read")} <ArrowUpRight size={14} />
                 </Link>
             </motion.article>
           ))}
@@ -120,16 +124,15 @@ export default function BlogSection() {
         >
           <div>
             <h4 className="text-lg font-black text-gray-900 tracking-tight">
-              Une plateforme de blog complète arrive bientôt
+              {t("comingTitle")}
             </h4>
             <p className="text-gray-500 font-medium text-sm leading-relaxed mt-1">
-              Je travaille actuellement sur une section blog dédiée pour partager mes réflexions techniques et tutoriels en profondeur. 
-              Restez connectés pour le lancement prochain !
+              {t("coming")}
             </p>
           </div>
         </motion.div>
 
-        {/* Bloc d'accroche additionnel du bas (Inspiré de la maquette sur l'IA & Génie Logiciel) */}
+        {/* Bloc d'accroche additionnel du bas (InspirÃ© de la maquette sur l'IA & GÃ©nie Logiciel) */}
         <motion.div 
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -139,17 +142,17 @@ export default function BlogSection() {
         >
           <div className="lg:col-span-7 space-y-4">
             <h3 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight leading-tight">
-              Le rôle indispensable et incontournable de l'IA aujourd'hui dans le <span className="text-blue-600">développement web</span> et <span className="text-blue-600">génie logiciel</span>.
+              {t("aiTitle")}
             </h3>
             <p className="text-gray-500 font-medium text-sm sm:text-base leading-relaxed">
-              L'intelligence artificielle ne remplace pas les ingénieurs : elle décuple leur potentiel. Comprendre comment intégrer les modèles LLM et automatiser les pipelines de code devient une compétence stratégique.
+              {t("aiDescription")}
             </p>
           </div>
           
           <div className="lg:col-span-5 relative aspect-[4/3] w-full mx-auto lg:max-w-none rounded overflow-hidden">
             <Image
               src="/ai.png" 
-              alt="Intelligence Artificielle et Génie Logiciel"
+              alt="Intelligence Artificielle et GÃ©nie Logiciel"
               fill
               sizes="(max-w-7xl) 33vw, 100vw"
               className="object-cover"

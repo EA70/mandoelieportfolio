@@ -1,54 +1,32 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import projectsData from "@/data/projects.json";
 
-// Structure d'un projet
-interface Project {
-  id: number;
-  title: string;
-  description: string;
-  tags: string[];
-  image: string;
-  liveUrl: string;
-  githubUrl?: string;
-}
-
-// Données de test (Tu pourras y ajouter bookVault et tes futurs projets)
-const allProjects: Project[] = [
-  {
-    id: 1,
-    title: "bookVault",
-    description: "Une plateforme digitale moderne dédiée aux passionnés de lecture pour gérer leur bibliothèque personnelle.",
-    tags: ["React", "Express", "PostgreSQL", "Tailwind CSS", "Node.js"],
-    image: "/bookvault.png",
-    liveUrl: "https://bookvault-two.vercel.app/",
-    githubUrl: "https://github.com/yourusername/bookvault",
-  },
-  {
-    id: 2,
-    title: "Clément Anguandia",
-    description: "Portfolio de professionnel en cybersécurité, mettant en avant ses compétences, projets et réalisations dans le domaine de la sécurité informatique.",
-    tags: [ "Tailwind CSS", "Next.js","Portfolio", "TypeScript"],
-    image: "/accessroot.png",
-    liveUrl: "https://root-access-portfolio.vercel.app/",
-    githubUrl: "https://github.com/yourusername/root_access",
-  }
+// Liste de toutes les technos pour gÃ©nÃ©rer les boutons de filtre
+const filterCategories = [
+  "all",
+  ...new Set(projectsData.flatMap((project) => project.tags).sort()),
 ];
 
-// Liste de toutes les technos pour générer les boutons de filtre
-const filterCategories = ["Tous", "Portfolio","Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"];
-
 export default function AllProjectsPage() {
-  const [selectedTech, setSelectedTech] = useState("Tous");
+  const t = useTranslations("ProjectPage");
+  const locale = useLocale() as "fr" | "de";
+  const [selectedTech, setSelectedTech] = useState("all");
+  const localizedProjects = projectsData.map((project) => ({
+    ...project,
+    description: project.description[locale],
+  }));
 
-  // Filtrage des projets en fonction de la techno sélectionnée
-  const filteredProjects = selectedTech === "Tous"
-    ? allProjects
-    : allProjects.filter(project => project.tags.includes(selectedTech));
+  // Filtrage des projets en fonction de la techno sÃ©lectionnÃ©e
+  const filteredProjects = selectedTech === "all"
+    ? localizedProjects
+    : localizedProjects.filter(project => project.tags.includes(selectedTech));
 
   return (
     <main className="min-h-screen bg-white text-gray-900 pt-32 pb-24">
@@ -57,10 +35,10 @@ export default function AllProjectsPage() {
         {/* Titre de la page */}
         <div className="mb-12">
           <span className="text-xs font-bold uppercase tracking-widest text-blue-600 block mb-3">
-            Portfolio complet
+            {t("eyebrow")}
           </span>
           <h1 className="text-3xl sm:text-5xl font-black text-gray-900 tracking-tight">
-            Tous mes <span className="text-blue-600">projets</span>
+            {t("title")}
           </h1>
         </div>
 
@@ -70,20 +48,19 @@ export default function AllProjectsPage() {
             <button
               key={tech}
               onClick={() => setSelectedTech(tech)}
-              className={`px-4 py-2 rounded text-xs font-bold transition-all border ${
-                selectedTech === tech
+              className={`px-4 py-2 rounded text-xs font-bold transition-all border ${selectedTech === tech
                   ? "bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-100"
                   : "bg-gray-50 text-gray-600 border-gray-200 hover:bg-gray-100"
-              }`}
+                }`}
             >
-              {tech}
+              {tech === "all" ? t("all") : tech}
             </button>
           ))}
         </div>
 
         {/* Grille des Projets avec Animation de transition */}
-        <motion.div 
-          layout 
+        <motion.div
+          layout
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
           <AnimatePresence mode="popLayout">
@@ -135,14 +112,14 @@ export default function AllProjectsPage() {
                       href={project.liveUrl}
                       className="inline-flex items-center justify-center gap-1.5 bg-blue-600 text-white text-xs font-bold px-4 py-2.5 rounded hover:bg-blue-700 transition-colors flex-1 text-center"
                     >
-                      Site <ArrowUpRight size={14} />
+                      {t("site")} <ArrowUpRight size={14} />
                     </Link>
                     {project.githubUrl && (
                       <Link
                         href={project.githubUrl}
                         className="inline-flex items-center justify-center gap-1.5 border border-gray-200 text-gray-600 text-xs font-bold px-4 py-2.5 rounded hover:bg-gray-50 transition-colors flex-1 text-center"
                       >
-                        <ArrowLeft size={14} /> Code
+                        <ArrowLeft size={14} /> {t("code")}
                       </Link>
                     )}
                   </div>

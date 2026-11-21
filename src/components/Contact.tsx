@@ -3,8 +3,10 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Send } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export default function Contact() {
+  const t = useTranslations("Contact");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -44,7 +46,7 @@ export default function Contact() {
       } else {
         setStatus("error");
       }
-    } catch (error) {
+    } catch {
       setStatus("error");
     }
   };
@@ -71,22 +73,15 @@ export default function Contact() {
         >
           <div className="space-y-4">
             <span className="text-xs font-bold uppercase tracking-widest text-blue-400 block">
-              Contact
+              {t("eyebrow")}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight">
-              Votre message <br />
-              compte pour moi...
-            </h2>
-            <p className="text-slate-400 font-medium text-sm sm:text-base leading-relaxed max-w-sm">
-              Une question, une proposition de collaboration ou simplement envie
-              de saluer ? N'hésitez pas à m'envoyer un message. Je vous
-              répondrai dans les plus brefs délais.
-            </p>
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight">{t("title")}</h2>
+            <p className="text-slate-400 font-medium text-sm sm:text-base leading-relaxed max-w-sm">{t("description")}</p>
           </div>
 
           <div className="pt-8 border-t border-slate-900 space-y-4">
             <h3 className="text-lg font-bold tracking-tight">
-              Travaillons ensemble
+              {t("work")}
             </h3>
             <a
               href="mailto:contact@mandoelie.de"
@@ -138,12 +133,8 @@ export default function Contact() {
                       />
                     </svg>
                   </div>
-                  <h3 className="text-xl font-black text-white mb-2">
-                    Message envoyé !
-                  </h3>
-                  <p className="text-slate-400 text-sm font-medium">
-                    Merci, je traiterai votre demande sous peu.
-                  </p>
+                  <h3 className="text-xl font-black text-white mb-2">{t("success")}</h3>
+                  <p className="text-slate-400 text-sm font-medium">{t("thanks")}</p>
                 </motion.div>
               ) : (
                 // --- Formulaire ---
@@ -160,7 +151,7 @@ export default function Contact() {
                       htmlFor="name"
                       className="text-xs font-bold uppercase tracking-wider text-slate-400"
                     >
-                      Nom
+                      {t("name")}
                     </label>
                     <input
                       type="text"
@@ -170,7 +161,7 @@ export default function Contact() {
                       onChange={handleChange}
                       required
                       className="w-full bg-white text-gray-900 px-4 py-3.5 rounded text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 border border-transparent transition-all"
-                      placeholder="Votre nom"
+                      placeholder={t("namePlaceholder")}
                     />
                   </div>
 
@@ -179,7 +170,7 @@ export default function Contact() {
                       htmlFor="email"
                       className="text-xs font-bold uppercase tracking-wider text-slate-400"
                     >
-                      E-mail
+                      {t("email")}
                     </label>
                     <input
                       type="email"
@@ -189,7 +180,7 @@ export default function Contact() {
                       onChange={handleChange}
                       required
                       className="w-full bg-white text-gray-900 px-4 py-3.5 rounded text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 border border-transparent transition-all"
-                      placeholder="votre@email.com"
+                      placeholder={t("emailPlaceholder")}
                     />
                   </div>
 
@@ -198,7 +189,7 @@ export default function Contact() {
                       htmlFor="subject"
                       className="text-xs font-bold uppercase tracking-wider text-slate-400"
                     >
-                      Objet
+                      {t("subject")}
                     </label>
                     <input
                       type="text"
@@ -208,7 +199,7 @@ export default function Contact() {
                       onChange={handleChange}
                       required
                       className="w-full bg-white text-gray-900 px-4 py-3.5 rounded text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 border border-transparent transition-all"
-                      placeholder="Sujet de votre message"
+                      placeholder={t("subjectPlaceholder")}
                     />
                   </div>
 
@@ -217,7 +208,7 @@ export default function Contact() {
                       htmlFor="message"
                       className="text-xs font-bold uppercase tracking-wider text-slate-400"
                     >
-                      Message
+                      {t("message")}
                     </label>
                     <textarea
                       id="message"
@@ -227,7 +218,7 @@ export default function Contact() {
                       onChange={handleChange}
                       required
                       className="w-full bg-white text-gray-900 px-4 py-3.5 rounded text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 border border-transparent transition-all resize-none"
-                      placeholder="Votre message ici..."
+                      placeholder={t("messagePlaceholder")}
                     />
                   </div>
 
@@ -239,15 +230,13 @@ export default function Contact() {
                     >
                       <Send size={14} />
                       {status === "sending"
-                        ? "Envoi en cours..."
-                        : "Envoyer le message"}
+                        ? t("sending")
+                        : t("send")}
                     </button>
                   </div>
 
                   {status === "error" && (
-                    <p className="text-red-400 font-bold text-sm text-center">
-                      Une erreur est survenue. Veuillez réessayer.
-                    </p>
+                    <p className="text-red-400 font-bold text-sm text-center">{t("error")}</p>
                   )}
                 </motion.form>
               )}
