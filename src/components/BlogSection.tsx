@@ -1,165 +1,209 @@
-﻿"use client";
+"use client";
 
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { ArrowUpRight, Clock } from "lucide-react";
+import { ArrowUpRight, Clock, Search } from "lucide-react";
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import type { BlogCard } from "@/lib/blog";
 
-interface Post {
-  id: number;
-  title: string;
-  excerpt: string;
-  date: string;
-  readTime: string;
-  image: string;
-  slug: string;
-}
+type BlogSectionProps = {
+  cmsPosts: BlogCard[];
+  variant?: "home" | "archive";
+};
 
-export default function BlogSection() {
+export default function BlogSection({
+  cmsPosts,
+  variant = "home",
+}: BlogSectionProps) {
   const t = useTranslations("Blog");
-  const articleText = useTranslations("Articles");
+  const articleT = useTranslations("Article");
   const locale = useLocale();
-  const posts: Post[] = [
-    {
-      id: 1,
-      title: articleText("cleanTitle"),
-      excerpt: articleText("cleanExcerpt"),
-      date: new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(new Date("2026-06-24T12:00:00")),
-      readTime: t("readTime", { minutes: 5 }),
-      image: "/architectureLogiciel.jpg",  
-      slug: "clean-code-architecture",
-    },
-    {
-      id: 2,
-      title: articleText("nextTitle"),
-      excerpt: articleText("nextExcerpt"),
-      date: new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(new Date("2026-06-18T12:00:00")),
-      readTime: t("readTime", { minutes: 4 }),
-      image: "/nextjs.png", 
-      slug: "pourquoi-nextjs-standard",
-    },
-  ];
+  const isArchive = variant === "archive";
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const categories = Array.from(
+    new Set(cmsPosts.map((post) => post.category).filter((category): category is string => Boolean(category))),
+  );
+  const normalizedSearch = searchTerm.trim().toLocaleLowerCase(locale);
+  const filteredPosts = (isArchive ? cmsPosts : cmsPosts.slice(0, 6)).filter((post) => {
+    const matchesCategory = !selectedCategory || post.category === selectedCategory;
+    const searchableText = `${post.title} ${post.excerpt}`.toLocaleLowerCase(locale);
+    return matchesCategory && (!normalizedSearch || searchableText.includes(normalizedSearch));
+  });
+  const posts = filteredPosts.map((post) => ({
+    ...post,
+    date: new Intl.DateTimeFormat(locale, {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }).format(new Date(post.publishedAt)),
+    readTime: t("readTime", { minutes: post.readingMinutes }),
+  }));
 
   return (
-    <section id="blog" className="py-24 bg-white overflow-hidden">
+    <section
+      id={isArchive ? undefined : "blog"}
+      className="py-24 bg-white overflow-hidden"
+    >
       <div className="max-w-5xl mx-auto px-6">
-        
-        {/* En-tÃªte centrÃ© (Style de la maquette) */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <div className="text-center max-w-2xl mx-auto mb-20">
+          <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-xs font-bold uppercase tracking-widest text-blue-600 block mb-3">
               {t("eyebrow")}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight leading-tight">
-              {t("title")}
-            </h2>
+            {isArchive ? (
+              <h1 className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight leading-tight">
+                {t("allTitle")}
+              </h1>
+            ) : (
+              <h2 className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight leading-tight">
+                {t("title")}
+              </h2>
+            )}
             <p className="text-gray-500 font-medium text-sm sm:text-base mt-4 leading-relaxed">
               {t("description")}
             </p>
           </div>
         </motion.div>
 
-
-        {/* Grille des Articles de Blog */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-24">
-          {posts.map((post, index) => (
-            <motion.article
-              key={post.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: index * 0.2, ease: "easeOut" }}
-              className="flex flex-col group cursor-pointer"
-            >
-              {/* Conteneur de l'image de l'article */}
-              <div className="relative aspect-[16/10] w-full rounded overflow-hidden bg-gray-50 border border-gray-100 mb-6 shadow-sm">
-                <Image
-                  src={post.image}
-                  alt={post.title}
-                  fill
-                  sizes="(max-w-7xl) 50vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        {isArchive && cmsPosts.length > 0 && (
+          <div className="max-w-3xl mx-auto mb-12 space-y-6">
+            <div>
+              <label htmlFor="blog-search" className="block text-sm font-bold text-gray-700 mb-2">
+                {t("searchLabel")}
+              </label>
+              <div className="relative">
+                <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+                <input
+                  id="blog-search"
+                  type="search"
+                  value={searchTerm}
+                  onChange={(event) => setSearchTerm(event.target.value)}
+                  placeholder={t("searchPlaceholder")}
+                  className="w-full rounded border border-gray-200 bg-white py-3 pl-11 pr-4 text-sm text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
               </div>
+            </div>
 
-              {/* MÃ©tadonnÃ©es (Date & Temps de lecture) */}
-              <div className="flex items-center gap-4 text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">
-                <span>{post.date}</span>
-                <span className="w-1 h-1 rounded-full bg-gray-300" />
-                <span className="flex items-center gap-1"><Clock size={12} /> {post.readTime}</span>
+            {categories.length > 0 && (
+              <div>
+                <p className="text-sm font-bold text-gray-700 mb-2">{t("categoryFilter")}</p>
+                <div role="group" aria-label={t("categoryFilter")} className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    aria-pressed={selectedCategory === null}
+                    onClick={() => setSelectedCategory(null)}
+                    className={`rounded px-4 py-2 text-sm font-semibold transition ${selectedCategory === null ? "bg-gray-900 text-white" : "border border-gray-200 text-gray-600 hover:bg-gray-50"}`}
+                  >
+                    {t("allCategories")}
+                  </button>
+                  {categories.map((category) => (
+                    <button
+                      key={category}
+                      type="button"
+                      aria-pressed={selectedCategory === category}
+                      onClick={() => setSelectedCategory(category)}
+                      className={`rounded px-4 py-2 text-sm font-semibold transition ${selectedCategory === category ? "bg-gray-900 text-white" : "border border-gray-200 text-gray-600 hover:bg-gray-50"}`}
+                    >
+                      {category === "software" || category === "nextjs" ? articleT(category) : category}
+                    </button>
+                  ))}
+                </div>
               </div>
+            )}
 
-              {/* Titre & Description */}
-              <h3 className="text-xl sm:text-2xl font-black text-gray-900 group-hover:text-blue-600 transition-colors tracking-tight leading-snug mb-3">
-                <Link href={`/blog/${post.slug}`} className="inline-flex items-center gap-2">
-                  {post.title}
-                </Link>
-              </h3>
-              
-              <p className="text-gray-500 font-medium text-sm sm:text-base leading-relaxed mb-4">
-                {post.excerpt}
-              </p>
+            <p aria-live="polite" className="text-sm text-gray-500">
+              {posts.length} {posts.length === 1 ? t("resultSingular") : t("resultPlural")}
+            </p>
+          </div>
+        )}
 
-              {/* Lien "Lire l'article" */}
-                <Link 
-                href={`/blog/${post.slug}`}
-                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 mt-auto group-hover:underline"
+        {posts.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+            {posts.map((post, index) => (
+              <motion.article
+                key={post.id}
+                initial={{ opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.5, delay: (index % 3) * 0.1, ease: "easeOut" }}
+                className="flex flex-col group"
+              >
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="relative block aspect-[16/10] w-full rounded overflow-hidden bg-gray-50 border border-gray-100 mb-5 shadow-sm"
                 >
-                {t("read")} <ArrowUpRight size={14} />
+                  <Image
+                    src={post.image}
+                    alt={post.imageAlt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
                 </Link>
-            </motion.article>
-          ))}
-        </div>
 
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-20 p-6 sm:p-8 bg-blue-50/50 border border-blue-100 rounded flex items-center gap-6"
-        >
-          <div>
-            <h4 className="text-lg font-black text-gray-900 tracking-tight">
-              {t("comingTitle")}
-            </h4>
-            <p className="text-gray-500 font-medium text-sm leading-relaxed mt-1">
-              {t("coming")}
-            </p>
-          </div>
-        </motion.div>
+                <div className="flex items-center gap-3 text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-3">
+                  <span>{post.date}</span>
+                  <span className="w-1 h-1 rounded-full bg-gray-300" />
+                  <span className="inline-flex items-center gap-1">
+                    <Clock size={12} /> {post.readTime}
+                  </span>
+                </div>
 
-        {/* Bloc d'accroche additionnel du bas (InspirÃ© de la maquette sur l'IA & GÃ©nie Logiciel) */}
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
-        >
-          <div className="lg:col-span-7 space-y-4">
-            <h3 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight leading-tight">
-              {t("aiTitle")}
-            </h3>
-            <p className="text-gray-500 font-medium text-sm sm:text-base leading-relaxed">
-              {t("aiDescription")}
-            </p>
-          </div>
-          
-          <div className="lg:col-span-5 relative aspect-[4/3] w-full mx-auto lg:max-w-none rounded overflow-hidden">
-            <Image
-              src="/ai.png" 
-              alt="Intelligence Artificielle et GÃ©nie Logiciel"
-              fill
-              sizes="(max-w-7xl) 33vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-        </motion.div>
+                <h3 className="text-lg sm:text-xl font-black text-gray-900 group-hover:text-blue-600 transition-colors tracking-tight leading-snug mb-3">
+                  <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                </h3>
 
+                <p className="text-gray-500 font-medium text-sm leading-relaxed mb-4">
+                  {post.excerpt}
+                </p>
+
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 mt-auto group-hover:underline"
+                >
+                  {t("read")} <ArrowUpRight size={14} />
+                </Link>
+              </motion.article>
+            ))}
+          </div>
+        ) : (
+          <p className="text-center text-gray-500 font-medium">
+            {isArchive && cmsPosts.length > 0 ? t("noResults") : t("empty")}
+          </p>
+        )}
+
+        {!isArchive && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5 }}
+            className="mt-20 flex flex-col items-center justify-center text-center space-y-6"
+          >
+            <div className="space-y-2">
+              <h3 className="text-xl font-black text-gray-900 tracking-tight">
+                {t("moreTitle")}
+              </h3>
+              <p className="text-gray-500 font-medium text-sm max-w-lg mx-auto">
+                {t("moreDescription")}
+              </p>
+            </div>
+
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-2 bg-gray-900 text-white font-bold text-sm px-8 py-3.5 rounded hover:bg-black transition-all active:scale-95 shadow-lg shadow-gray-200"
+            >
+              {t("allArticles")} <ArrowUpRight size={16} />
+            </Link>
+          </motion.div>
+        )}
       </div>
     </section>
   );

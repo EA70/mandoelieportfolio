@@ -3,6 +3,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
+import CookieConsent from "@/components/CookieConsent";
 import Navbar from "@/components/Navbar";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
@@ -40,6 +41,7 @@ export default async function LocaleLayout({
           <Navbar />
           {children}
           <Footer />
+          <CookieConsent />
         </NextIntlClientProvider>
       </body>
     </html>

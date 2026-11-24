@@ -71,13 +71,21 @@
   "Blog": {
     "eyebrow": "Wissen teilen",
     "title": "Ein Blog für Web-Begeisterte",
+    "allTitle": "Alle Blogartikel",
     "description": "Artikel, Tutorials und Gedanken zur Webentwicklung und digitalen Infrastruktur.",
     "readTime": "{minutes} Min. Lesezeit",
     "read": "Artikel lesen",
-    "comingTitle": "Eine umfassende Blogplattform folgt bald",
-    "coming": "Ich bereite einen eigenen Bereich für technische Einblicke und ausführliche Tutorials vor.",
-    "aiTitle": "Die Rolle von KI in Webentwicklung und Softwaretechnik",
-    "aiDescription": "Künstliche Intelligenz erweitert die Möglichkeiten von Ingenieuren. LLMs einzubinden und Code-Pipelines zu automatisieren wird zu einer strategischen Kompetenz."
+    "moreTitle": "Möchten Sie weitere Artikel lesen?",
+    "moreDescription": "Entdecken Sie alle veröffentlichten Artikel im Blog.",
+    "allArticles": "Alle Artikel ansehen",
+    "empty": "Zurzeit sind keine Artikel veröffentlicht.",
+    "searchLabel": "Artikel suchen",
+    "searchPlaceholder": "Titel oder Stichwort",
+    "categoryFilter": "Nach Kategorie filtern",
+    "allCategories": "Alle",
+    "resultSingular": "Artikel",
+    "resultPlural": "Artikel",
+    "noResults": "Keine Artikel entsprechen diesen Filtern."
   },
   "Contact": {
     "eyebrow": "Kontakt",
@@ -122,32 +130,58 @@
     "title": "Datenschutzerklärung",
     "updated": "Letzte Aktualisierung: Juni 2026",
     "intro": "Diese Datenschutzerklärung informiert darüber, wie personenbezogene Daten der Website-Nutzer erhoben und verarbeitet werden.",
-    "collection": "Über das Kontaktformular können Ihr Name, Ihre E-Mail-Adresse und der Inhalt Ihrer Nachricht erhoben werden. Die Daten werden ausschließlich zur Beantwortung Ihrer Anfrage verwendet.",
-    "hosting": "Diese Website wird auf einer Plattform gehostet, die den geltenden Sicherheits- und Datenschutzstandards entspricht."
+    "collection": "Über das Kontaktformular werden Ihr Name, Ihre E-Mail-Adresse und der Inhalt Ihrer Nachricht zur Beantwortung Ihrer Anfrage verwendet. Kommentare können ohne Konto gesendet werden. Name und Kommentar werden sofort nach dem Absenden angezeigt; der Administrator kann Kommentare ausblenden. Ein temporärer IP-Hash dient der Begrenzung von Spam.",
+    "hosting": "Diese Website wird auf einer Plattform gehostet, die den geltenden Sicherheits- und Datenschutzstandards entspricht.",
+    "cookies": "Ihre Auswahl für optionale Cookies wird im lokalen Speicher Ihres Browsers gespeichert. Notwendige Cookies bleiben aktiv. Derzeit sind keine Analyse- oder Werbedienste aktiviert. Sie können die Einstellungen jederzeit über die Schaltfläche „Cookies“ unten auf der Seite erneut öffnen."
   },
   "Article": {
     "notFound": "Artikel nicht gefunden",
-    "back": "Zurück zum Blog"
-  },
-  "Articles": {
-    "cleanTitle": "Clean Code in der Softwarearchitektur",
-    "cleanExcerpt": "Grundlagen für skalierbare, lesbare und langfristig wartbare Webprojekte.",
-    "nextTitle": "Warum Next.js zum Standard des modernen Webs wurde",
-    "nextExcerpt": "Ein Blick auf Leistung, serverseitiges Rendering und integrierte SEO-Funktionen von Next.js.",
-    "cleanIntro": "Code zu schreiben, der funktioniert, kann jeder. Dauerhaften und gut lesbaren Code zu schreiben, erfordert Methode.",
-    "cleanP1": "Die wichtigste Regel für Clean Code ist Lesbarkeit. Verwenden Sie eindeutige Namen für Variablen und Funktionen und vermeiden Sie kryptische Abkürzungen.",
-    "cleanP2": "Das Prinzip der einzigen Verantwortung ist entscheidend: Eine Funktion oder Komponente sollte genau eine Aufgabe erfüllen. Wird eine Funktion zu lang, teilen Sie sie auf.",
-    "cleanP3": "Wenn Sie die Geschäftslogik von Frameworks trennen, kann sich Ihre Anwendung weiterentwickeln, ohne bei jeder technischen Änderung neu geschrieben zu werden.",
-    "nextIntro": "Next.js hat sich als wichtiges Werkzeug für produktive React-Anwendungen etabliert. Das sind die Gründe.",
-    "nextP1": "Next.js unterstützt verschiedene Rendering-Modelle. Beim serverseitigen Rendering erhält der Browser fertiges HTML, wodurch die erste Anzeige schneller wird.",
-    "nextP2": "Das hilft auch der Suchmaschinenoptimierung: Suchmaschinen können serverseitig gerenderte Inhalte direkt indexieren.",
-    "nextP3": "Der App Router organisiert den Code anhand von Ordnern und optimiert Bilder, Schriftarten und externe Skripte.",
+    "back": "Zurück zum Blog",
     "software": "Softwarearchitektur",
-    "nextjs": "Webentwicklung",
-    "readTime": "{minutes} Min. Lesezeit"
+    "nextjs": "Webentwicklung"
   },
   "Site": {
     "title": "Mando Elie | Full-Stack-Entwickler",
     "description": "Portfolio eines Full-Stack-Entwicklers mit Schwerpunkt Next.js und React."
+  },
+  "Share": {
+    "title": "Diesen Artikel teilen:",
+    "share": "Teilen",
+    "copy": "Link kopieren",
+    "copied": "Link kopiert"
+  },
+  "Comments": {
+    "title": "Kommentare",
+    "empty": "Bisher gibt es keine Kommentare.",
+    "formTitle": "Einen Kommentar schreiben",
+    "disclosure": "Ihr Name und Kommentar werden sofort nach dem Absenden angezeigt. Der Administrator kann unangemessene Kommentare ausblenden. Ein Konto ist nicht erforderlich.",
+    "name": "Name",
+    "comment": "Kommentar",
+    "submit": "Kommentar veröffentlichen",
+    "sending": "Wird gesendet…",
+    "error": "Der Kommentar konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+    "success": "Ihr Kommentar wurde veröffentlicht."
+  },
+  "Cookies": {
+    "title": "Ihre Datenschutzeinstellungen",
+    "settingsTitle": "Cookie-Einstellungen",
+    "description": "Notwendige Cookies gewährleisten die Funktion der Website. Sie können optionale Cookies erlauben oder ablehnen.",
+    "privacy": "Datenschutzerklärung lesen",
+    "accept": "Alle akzeptieren",
+    "reject": "Optionale Cookies ablehnen",
+    "customize": "Einstellungen anpassen",
+    "save": "Auswahl speichern",
+    "close": "Einstellungen schließen",
+    "reopen": "Cookies",
+    "necessary": "Notwendig",
+    "necessaryDescription": "Speichern Ihre Datenschutzauswahl und ermöglichen die Grundfunktionen der Website.",
+    "preferences": "Einstellungen",
+    "preferencesDescription": "Speichern Ihre bevorzugten Website-Einstellungen.",
+    "analytics": "Reichweitenmessung",
+    "analyticsDescription": "Helfen zu verstehen, wie die Website genutzt wird.",
+    "marketing": "Marketing",
+    "marketingDescription": "Können zur Messung oder Personalisierung von Kampagnen dienen.",
+    "alwaysOn": "Immer aktiv",
+    "noTrackers": "Derzeit sind auf dieser Website keine Analyse- oder Werbedienste aktiviert."
   }
 }
