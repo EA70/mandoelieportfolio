@@ -2,6 +2,7 @@
   "name": "mandoelieportfolio",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,16 +12,23 @@
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
+    "@neondatabase/serverless": "^1.2.1",
     "@next/mdx": "^16.4.5",
+    "@payloadcms/db-postgres": "^3.94.1",
+    "@payloadcms/next": "^3.94.1",
+    "@payloadcms/richtext-lexical": "^3.94.1",
     "@types/mdx": "^2.0.14",
     "framer-motion": "^12.42.0",
     "lucide-react": "^1.21.0",
     "next": "^16.4.5",
     "next-intl": "^4.15.3",
+    "payload": "^3.94.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.6.0",
-    "resend": "^6.16.0"
+    "resend": "^6.16.0",
+    "sharp": "^0.35.5",
+    "ws": "^8.23.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

@@ -71,13 +71,21 @@
   "Blog": {
     "eyebrow": "Partage de connaissances",
     "title": "Un blog pour les curieux du web",
+    "allTitle": "Tous les articles du blog",
     "description": "Articles, tutoriels et réflexions sur le développement web et les infrastructures numériques.",
     "readTime": "{minutes} min de lecture",
     "read": "Lire l'article",
-    "comingTitle": "Une plateforme de blog complète arrive bientôt",
-    "coming": "Je prépare une section dédiée aux réflexions techniques et tutoriels approfondis.",
-    "aiTitle": "Le rôle de l'IA dans le développement web et le génie logiciel",
-    "aiDescription": "L'intelligence artificielle décuple le potentiel des ingénieurs. Intégrer les modèles LLM et automatiser les pipelines devient une compétence stratégique."
+    "moreTitle": "Envie de lire d'autres articles ?",
+    "moreDescription": "Parcourez tous les articles publiés sur le blog.",
+    "allArticles": "Voir tous les articles",
+    "empty": "Aucun article publié pour le moment.",
+    "searchLabel": "Rechercher un article",
+    "searchPlaceholder": "Titre ou mot-clé",
+    "categoryFilter": "Filtrer par catégorie",
+    "allCategories": "Toutes",
+    "resultSingular": "article",
+    "resultPlural": "articles",
+    "noResults": "Aucun article ne correspond à ces filtres."
   },
   "Contact": {
     "eyebrow": "Contact",
@@ -122,32 +130,58 @@
     "title": "Politique de confidentialité",
     "updated": "Dernière mise à jour : Juin 2026",
     "intro": "La présente politique informe les utilisateurs de la manière dont leurs données personnelles sont collectées et traitées.",
-    "collection": "Dans le cadre du formulaire de contact, votre nom, votre adresse e-mail et le contenu de votre message peuvent être collectés uniquement pour répondre à vos demandes.",
-    "hosting": "Ce site est hébergé par une plateforme conforme aux normes de sécurité et de confidentialité en vigueur."
+    "collection": "Dans le cadre du formulaire de contact, votre nom, votre adresse e-mail et le contenu de votre message sont utilisés pour répondre à vos demandes. Les commentaires peuvent être envoyés sans compte. Le nom et le commentaire s’affichent immédiatement après l’envoi ; l’administrateur peut masquer un commentaire. Une empreinte temporaire de l’adresse IP sert à limiter le spam.",
+    "hosting": "Ce site est hébergé par une plateforme conforme aux normes de sécurité et de confidentialité en vigueur.",
+    "cookies": "Votre choix concernant les cookies facultatifs est mémorisé dans le stockage local de votre navigateur. Les cookies nécessaires restent actifs. Aucun outil de mesure d’audience ou de publicité n’est actuellement activé. Vous pouvez rouvrir les préférences à tout moment avec le bouton « Cookies » en bas de page."
   },
   "Article": {
     "notFound": "Article introuvable",
-    "back": "Retour au blog"
-  },
-  "Articles": {
-    "cleanTitle": "L'art du clean code en architecture logicielle",
-    "cleanExcerpt": "Découvrez les principes pour structurer vos projets web de manière évolutive, lisible et facile à maintenir.",
-    "nextTitle": "Pourquoi Next.js est devenu un standard du web moderne",
-    "nextExcerpt": "Analyse des performances, du rendu côté serveur et du référencement intégrés à Next.js.",
-    "cleanIntro": "Écrire du code qui fonctionne est à la portée de tous. Écrire du code durable et agréable à lire demande de la méthode.",
-    "cleanP1": "La première règle du Clean Code est la lisibilité. Choisissez des noms de variables et de fonctions explicites et évitez les abréviations obscures.",
-    "cleanP2": "Le principe de responsabilité unique est crucial : une fonction ou un composant doit faire une seule chose. Si une fonction s'allonge, découpez-la.",
-    "cleanP3": "En isolant la logique métier des frameworks, votre application pourra évoluer sans réécriture complète à chaque changement technique.",
-    "nextIntro": "Next.js s'est imposé comme un outil incontournable pour construire des applications React de production. Voici pourquoi.",
-    "nextP1": "Next.js propose plusieurs modes de rendu. Avec le rendu côté serveur, le navigateur reçoit du HTML prêt à afficher, ce qui accélère le chargement initial.",
-    "nextP2": "Cette approche aide aussi le référencement : les moteurs de recherche peuvent indexer le contenu rendu côté serveur.",
-    "nextP3": "L'App Router organise le code avec des routes basées sur les dossiers et optimise les images, les polices et les scripts.",
+    "back": "Retour au blog",
     "software": "Architecture logicielle",
-    "nextjs": "Développement web",
-    "readTime": "{minutes} min de lecture"
+    "nextjs": "Développement web"
   },
   "Site": {
     "title": "Mando Elie | Développeur Full-Stack",
     "description": "Portfolio de développeur full-stack spécialisé dans Next.js et React."
+  },
+  "Share": {
+    "title": "Partager cet article :",
+    "share": "Partager",
+    "copy": "Copier le lien",
+    "copied": "Lien copié"
+  },
+  "Comments": {
+    "title": "Commentaires",
+    "empty": "Aucun commentaire pour le moment.",
+    "formTitle": "Laisser un commentaire",
+    "disclosure": "Votre nom et votre commentaire s’afficheront dès l’envoi. L’administrateur peut masquer un commentaire inapproprié. Aucun compte n’est nécessaire.",
+    "name": "Nom",
+    "comment": "Commentaire",
+    "submit": "Publier le commentaire",
+    "sending": "Envoi en cours…",
+    "error": "Le commentaire n’a pas pu être envoyé. Réessayez.",
+    "success": "Votre commentaire est publié."
+  },
+  "Cookies": {
+    "title": "Vos choix de confidentialité",
+    "settingsTitle": "Préférences des cookies",
+    "description": "Les cookies nécessaires assurent le fonctionnement du site. Vous pouvez choisir si les cookies facultatifs sont autorisés.",
+    "privacy": "Lire la politique de confidentialité",
+    "accept": "Tout accepter",
+    "reject": "Refuser les cookies facultatifs",
+    "customize": "Personnaliser",
+    "save": "Enregistrer mes choix",
+    "close": "Fermer les préférences",
+    "reopen": "Cookies",
+    "necessary": "Nécessaires",
+    "necessaryDescription": "Mémorisent votre choix de confidentialité et permettent au site de fonctionner.",
+    "preferences": "Préférences",
+    "preferencesDescription": "Mémorisent vos préférences de navigation.",
+    "analytics": "Mesure d’audience",
+    "analyticsDescription": "Aident à comprendre comment le site est utilisé.",
+    "marketing": "Marketing",
+    "marketingDescription": "Peuvent servir à mesurer ou personnaliser des campagnes.",
+    "alwaysOn": "Toujours actif",
+    "noTrackers": "Aucun outil de mesure d’audience ou de publicité n’est actuellement activé sur ce site."
   }
 }

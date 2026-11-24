@@ -29,6 +29,10 @@ export default async function Confidentialite({ params }: Props) {
           <h2 className="text-xl font-bold tracking-tight">{locale === "fr" ? "3. Hébergement" : "3. Hosting"}</h2>
           <p className="text-gray-500 font-medium leading-relaxed text-sm sm:text-base">{t("hosting")}</p>
         </section>
+        <section className="space-y-4">
+          <h2 className="text-xl font-bold tracking-tight">{locale === "fr" ? "4. Cookies et choix de confidentialité" : "4. Cookies und Datenschutzeinstellungen"}</h2>
+          <p className="text-gray-500 font-medium leading-relaxed text-sm sm:text-base">{t("cookies")}</p>
+        </section>
       </article>
     </main>
   );
