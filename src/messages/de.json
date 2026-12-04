@@ -130,7 +130,7 @@
     "title": "Datenschutzerklärung",
     "updated": "Letzte Aktualisierung: Juni 2026",
     "intro": "Diese Datenschutzerklärung informiert darüber, wie personenbezogene Daten der Website-Nutzer erhoben und verarbeitet werden.",
-    "collection": "Über das Kontaktformular werden Ihr Name, Ihre E-Mail-Adresse und der Inhalt Ihrer Nachricht zur Beantwortung Ihrer Anfrage verwendet. Kommentare können ohne Konto gesendet werden. Name und Kommentar werden sofort nach dem Absenden angezeigt; der Administrator kann Kommentare ausblenden. Ein temporärer IP-Hash dient der Begrenzung von Spam.",
+    "collection": "Über das Kontaktformular werden Ihr Name, Ihre E-Mail-Adresse und der Inhalt Ihrer Nachricht zur Beantwortung Ihrer Anfrage verwendet. Wenn Sie einen Kommentar hinterlassen, werden Ihr Name und der Kommentar zusammen mit dem betreffenden Artikel und der gewählten Sprache gespeichert und auf der Artikelseite angezeigt. Ein Hashwert der IP-Adresse wird vorübergehend gespeichert, um Missbrauch zu begrenzen; er wird nicht angezeigt.",
     "hosting": "Diese Website wird auf einer Plattform gehostet, die den geltenden Sicherheits- und Datenschutzstandards entspricht.",
     "cookies": "Ihre Auswahl für optionale Cookies wird im lokalen Speicher Ihres Browsers gespeichert. Notwendige Cookies bleiben aktiv. Derzeit sind keine Analyse- oder Werbedienste aktiviert. Sie können die Einstellungen jederzeit über die Schaltfläche „Cookies“ unten auf der Seite erneut öffnen."
   },
@@ -140,7 +140,9 @@
     "copyCode": "Code kopieren",
     "codeCopied": "Code kopiert",
     "software": "Softwarearchitektur",
-    "nextjs": "Webentwicklung"
+    "nextjs": "Webentwicklung",
+    "react": "React",
+    "devops": "DevOps"
   },
   "Site": {
     "title": "Mando Elie | Full-Stack-Entwickler",
@@ -156,7 +158,6 @@
     "title": "Kommentare",
     "empty": "Bisher gibt es keine Kommentare.",
     "formTitle": "Einen Kommentar schreiben",
-    "disclosure": "Ihr Name und Kommentar werden sofort nach dem Absenden angezeigt. Der Administrator kann unangemessene Kommentare ausblenden. Ein Konto ist nicht erforderlich.",
     "name": "Name",
     "comment": "Kommentar",
     "submit": "Kommentar veröffentlichen",

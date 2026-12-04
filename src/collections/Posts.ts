@@ -103,6 +103,7 @@ export const Posts: CollectionConfig = {
         { label: "Next.js", value: "nextjs" },
         { label: "React", value: "react" },
         { label: "DevOps", value: "devops" },
+        { label: "Linux", value: "linux" },
       ],
     },
     {

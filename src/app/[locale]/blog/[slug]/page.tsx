@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Calendar, Clock } from "lucide-react";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { getTranslations } from "next-intl/server";
@@ -10,6 +9,7 @@ import { Link } from "@/i18n/navigation";
 import ArticleComments from "@/components/ArticleComments";
 import ShareArticle from "@/components/ShareArticle";
 import CodeSnippet from "@/components/CodeSnippet";
+import BlogImage, { DEFAULT_BLOG_IMAGE } from "@/components/BlogImage";
 
 type PageProps = { params: Promise<{ locale: string; slug: string }> };
 
@@ -60,7 +60,7 @@ export default async function ArticlePage({ params }: PageProps) {
   const published = article.publishedAt ?? article.createdAt;
   const coverImage =
     typeof article.coverImage === "object" ? article.coverImage : undefined;
-  const image = coverImage?.url ?? article.coverImageURL ?? "/architectureLogiciel.jpg";
+  const image = coverImage?.url?.trim() || article.coverImageURL?.trim() || DEFAULT_BLOG_IMAGE;
   const imageAlt = coverImage?.alt ?? title;
   const formattedDate = new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(
     new Date(`${published.slice(0, 10)}T12:00:00`),
@@ -71,23 +71,23 @@ export default async function ArticlePage({ params }: PageProps) {
     <main className="min-h-screen bg-white text-gray-900 pt-32 pb-24">
       <article className="max-w-3xl mx-auto px-6">
         <Link href="/blog" className="mb-8 inline-flex text-sm font-bold text-blue-600 hover:underline">
-          ← {ui("back")}
+          {ui("back")}
         </Link>
         <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">
           <span className="inline-flex items-center gap-1"><Calendar size={12} />{formattedDate}</span>
-          <span>{ui(category)}</span>
+          <span>{ui.has(category) ? ui(category) : category}</span>
           <span className="inline-flex items-center gap-1"><Clock size={12} />{blogT("readTime", { minutes: readingMinutes })}</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-tight mb-8">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-gray-900 tracking-tight leading-tight mb-8">
           {title}
         </h1>
         {article.excerpt?.trim() && (
-          <p className="-mt-3 mb-8 text-lg leading-relaxed text-gray-500 sm:text-xl">
+          <p className="-mt-3 mb-8 text-sm leading-relaxed text-gray-500 sm:text-base">
             {article.excerpt}
           </p>
         )}
         <div className="relative aspect-[16/9] w-full rounded overflow-hidden bg-gray-50 border border-gray-100 mb-10 shadow-sm">
-          <Image src={image} alt={imageAlt} fill priority sizes="(max-width: 768px) 100vw, 768px" className="object-cover" />
+          <BlogImage src={image} alt={imageAlt} priority sizes="(max-width: 768px) 100vw, 768px" className="object-cover" />
         </div>
         <ShareArticle
           articleTitle={title}
@@ -115,7 +115,7 @@ export default async function ArticlePage({ params }: PageProps) {
                 ),
               },
             })}
-            className="article-content text-base font-normal leading-7 text-gray-600 sm:text-lg sm:leading-8 [&_h1]:mb-4 [&_h1]:mt-10 [&_h1]:text-3xl [&_h1]:font-black [&_h1]:leading-tight [&_h1]:tracking-tight [&_h1]:text-gray-950 [&_h2]:mb-4 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:leading-tight [&_h2]:tracking-tight [&_h2]:text-gray-950 [&_h3]:mb-3 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:leading-snug [&_h3]:text-gray-900 [&_p]:mb-5 [&_p]:whitespace-pre-wrap [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mb-2 [&_strong]:font-bold [&_strong]:text-gray-900 [&_a]:font-semibold [&_a]:text-blue-700 [&_a]:underline [&_a]:underline-offset-4 [&_blockquote]:my-8 [&_blockquote]:border-l-4 [&_blockquote]:border-blue-300 [&_blockquote]:pl-5 [&_blockquote]:italic [&_blockquote]:text-gray-700 [&_img]:mx-auto [&_img]:my-8 [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-xl [&_picture]:my-8 [&_picture]:block [&_hr]:my-8 [&_hr]:border-gray-200"
+            className="article-content text-[15px] font-normal leading-7 text-gray-600 sm:text-base sm:leading-7 [&_h1]:mb-4 [&_h1]:mt-10 [&_h1]:text-2xl [&_h1]:font-black [&_h1]:leading-tight [&_h1]:tracking-tight [&_h1]:text-gray-950 [&_h2]:mb-4 [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:leading-tight [&_h2]:tracking-tight [&_h2]:text-gray-950 [&_h3]:mb-3 [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:leading-snug [&_h3]:text-gray-900 [&_p]:mb-5 [&_p]:whitespace-pre-wrap [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mb-2 [&_strong]:font-bold [&_strong]:text-gray-900 [&_a]:font-semibold [&_a]:text-blue-700 [&_a]:underline [&_a]:underline-offset-4 [&_blockquote]:my-8 [&_blockquote]:border-l-4 [&_blockquote]:border-blue-300 [&_blockquote]:pl-5 [&_blockquote]:italic [&_blockquote]:text-gray-700 [&_img]:mx-auto [&_img]:my-8 [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-xl [&_picture]:my-8 [&_picture]:block [&_hr]:my-8 [&_hr]:border-gray-200"
           />
         ) : null}
         <ArticleComments
@@ -126,7 +126,6 @@ export default async function ArticlePage({ params }: PageProps) {
             title: commentsT("title"),
             empty: commentsT("empty"),
             formTitle: commentsT("formTitle"),
-            disclosure: commentsT("disclosure"),
             name: commentsT("name"),
             comment: commentsT("comment"),
             submit: commentsT("submit"),

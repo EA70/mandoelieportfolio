@@ -8,7 +8,6 @@ type Labels = {
   title: string;
   empty: string;
   formTitle: string;
-  disclosure: string;
   name: string;
   comment: string;
   submit: string;
@@ -79,7 +78,6 @@ export default function ArticleComments({
 
       <form onSubmit={submitComment} className="mt-10 max-w-2xl space-y-4">
         <h3 className="text-lg font-bold text-gray-900">{labels.formTitle}</h3>
-        <p className="text-sm text-gray-500">{labels.disclosure}</p>
         <div>
           <label htmlFor="comment-name" className="mb-1 block text-sm font-semibold text-gray-700">{labels.name}</label>
           <input id="comment-name" name="name" required maxLength={100} autoComplete="name" className="w-full rounded border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500" />

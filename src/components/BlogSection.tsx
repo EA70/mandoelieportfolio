@@ -1,12 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { ArrowUpRight, Clock, Search } from "lucide-react";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type { BlogCard } from "@/lib/blog";
+import BlogImage from "@/components/BlogImage";
 
 type BlogSectionProps = {
   cmsPosts: BlogCard[];
@@ -58,11 +58,11 @@ export default function BlogSection({
               {t("eyebrow")}
             </span>
             {isArchive ? (
-              <h1 className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight leading-tight">
+              <h1 className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight leading-tight">
                 {t("allTitle")}
               </h1>
             ) : (
-              <h2 className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight leading-tight">
+              <h2 className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight leading-tight">
                 {t("title")}
               </h2>
             )}
@@ -139,10 +139,9 @@ export default function BlogSection({
                   href={`/blog/${post.slug}`}
                   className="relative block aspect-[16/10] w-full rounded overflow-hidden bg-gray-50 border border-gray-100 mb-5 shadow-sm"
                 >
-                  <Image
+                  <BlogImage
                     src={post.image}
                     alt={post.imageAlt}
-                    fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
@@ -156,11 +155,11 @@ export default function BlogSection({
                   </span>
                 </div>
 
-                <h3 className="text-lg sm:text-xl font-black text-gray-900 group-hover:text-blue-600 transition-colors tracking-tight leading-snug mb-3">
+                <h3 className="text-base sm:text-lg font-black text-gray-900 group-hover:text-blue-600 transition-colors tracking-tight leading-snug mb-3">
                   <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                 </h3>
 
-                <p className="text-gray-500 font-medium text-sm leading-relaxed mb-4">
+                <p className="text-[13px] leading-relaxed text-gray-500 font-medium mb-4">
                   {post.excerpt}
                 </p>
 

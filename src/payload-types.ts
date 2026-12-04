@@ -185,7 +185,7 @@ export interface Post {
    * Use an existing public image path, for example /nextjs.png.
    */
   coverImageURL?: string | null;
-  category?: ('software' | 'nextjs' | 'react' | 'devops') | null;
+  category?: ('software' | 'nextjs' | 'react' | 'devops' | 'linux') | null;
   publishedAt?: string | null;
   readingMinutes?: number | null;
   updatedAt: string;

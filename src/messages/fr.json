@@ -130,7 +130,7 @@
     "title": "Politique de confidentialité",
     "updated": "Dernière mise à jour : Juin 2026",
     "intro": "La présente politique informe les utilisateurs de la manière dont leurs données personnelles sont collectées et traitées.",
-    "collection": "Dans le cadre du formulaire de contact, votre nom, votre adresse e-mail et le contenu de votre message sont utilisés pour répondre à vos demandes. Les commentaires peuvent être envoyés sans compte. Le nom et le commentaire s’affichent immédiatement après l’envoi ; l’administrateur peut masquer un commentaire. Une empreinte temporaire de l’adresse IP sert à limiter le spam.",
+    "collection": "Dans le cadre du formulaire de contact, votre nom, votre adresse e-mail et le contenu de votre message sont utilisés pour répondre à vos demandes. Si vous laissez un commentaire, votre nom et son contenu sont enregistrés avec l’article concerné et la langue choisie, puis affichés sur la page de cet article. Une empreinte calculée à partir de l’adresse IP est conservée temporairement pour limiter les envois abusifs ; elle n’est pas affichée.",
     "hosting": "Ce site est hébergé par une plateforme conforme aux normes de sécurité et de confidentialité en vigueur.",
     "cookies": "Votre choix concernant les cookies facultatifs est mémorisé dans le stockage local de votre navigateur. Les cookies nécessaires restent actifs. Aucun outil de mesure d’audience ou de publicité n’est actuellement activé. Vous pouvez rouvrir les préférences à tout moment avec le bouton « Cookies » en bas de page."
   },
@@ -140,7 +140,9 @@
     "copyCode": "Copier le code",
     "codeCopied": "Code copié",
     "software": "Architecture logicielle",
-    "nextjs": "Développement web"
+    "nextjs": "Développement web",
+    "react": "React",
+    "devops": "DevOps"
   },
   "Site": {
     "title": "Mando Elie | Développeur Full-Stack",
@@ -156,7 +158,6 @@
     "title": "Commentaires",
     "empty": "Aucun commentaire pour le moment.",
     "formTitle": "Laisser un commentaire",
-    "disclosure": "Votre nom et votre commentaire s’afficheront dès l’envoi. L’administrateur peut masquer un commentaire inapproprié. Aucun compte n’est nécessaire.",
     "name": "Nom",
     "comment": "Commentaire",
     "submit": "Publier le commentaire",
