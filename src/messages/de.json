@@ -137,6 +137,8 @@
   "Article": {
     "notFound": "Artikel nicht gefunden",
     "back": "Zurück zum Blog",
+    "copyCode": "Code kopieren",
+    "codeCopied": "Code kopiert",
     "software": "Softwarearchitektur",
     "nextjs": "Webentwicklung"
   },

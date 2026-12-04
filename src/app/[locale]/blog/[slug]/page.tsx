@@ -3,12 +3,13 @@ import Image from "next/image";
 import { Calendar, Clock } from "lucide-react";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { getTranslations } from "next-intl/server";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getPublishedBlogPost, type BlogLocale } from "@/lib/blog";
 import { getVisibleComments } from "@/lib/comments";
 import { Link } from "@/i18n/navigation";
 import ArticleComments from "@/components/ArticleComments";
 import ShareArticle from "@/components/ShareArticle";
+import CodeSnippet from "@/components/CodeSnippet";
 
 type PageProps = { params: Promise<{ locale: string; slug: string }> };
 
@@ -22,7 +23,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: article.title,
     description: article.excerpt ?? undefined,
-    alternates: { languages: { fr: `/fr/blog/${slug}`, de: `/de/blog/${slug}` } },
+    alternates: {
+      canonical: `/${locale}/blog/${encodeURIComponent(article.slug)}`,
+      languages: {
+        fr: `/fr/blog/${encodeURIComponent(article.slug)}`,
+        de: `/de/blog/${encodeURIComponent(article.slug)}`,
+      },
+    },
     openGraph: {
       title: article.title,
       description: article.excerpt ?? undefined,
@@ -43,6 +50,9 @@ export default async function ArticlePage({ params }: PageProps) {
     getTranslations({ locale, namespace: "Comments" }),
   ]);
   if (!article) notFound();
+  if (article.slug !== slug) {
+    redirect(`/${locale}/blog/${encodeURIComponent(article.slug)}`);
+  }
 
   const title = article.title;
   const category = article.category ?? "software";
@@ -71,6 +81,11 @@ export default async function ArticlePage({ params }: PageProps) {
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-tight mb-8">
           {title}
         </h1>
+        {article.excerpt?.trim() && (
+          <p className="-mt-3 mb-8 text-lg leading-relaxed text-gray-500 sm:text-xl">
+            {article.excerpt}
+          </p>
+        )}
         <div className="relative aspect-[16/9] w-full rounded overflow-hidden bg-gray-50 border border-gray-100 mb-10 shadow-sm">
           <Image src={image} alt={imageAlt} fill priority sizes="(max-width: 768px) 100vw, 768px" className="object-cover" />
         </div>
@@ -83,9 +98,26 @@ export default async function ArticlePage({ params }: PageProps) {
             copied: shareT("copied"),
           }}
         />
-        <div className="space-y-6 text-gray-600 font-medium text-base sm:text-lg leading-relaxed">
-          {article.content ? <RichText data={article.content} /> : null}
-        </div>
+        {article.content ? (
+          <RichText
+            data={article.content}
+            converters={({ defaultConverters }) => ({
+              ...defaultConverters,
+              blocks: {
+                ...defaultConverters.blocks,
+                Code: ({ node }: { node: { fields: { code?: string; language?: string } } }) => (
+                  <CodeSnippet
+                    code={node.fields.code ?? ""}
+                    language={node.fields.language}
+                    copyLabel={ui("copyCode")}
+                    copiedLabel={ui("codeCopied")}
+                  />
+                ),
+              },
+            })}
+            className="article-content text-base font-normal leading-7 text-gray-600 sm:text-lg sm:leading-8 [&_h1]:mb-4 [&_h1]:mt-10 [&_h1]:text-3xl [&_h1]:font-black [&_h1]:leading-tight [&_h1]:tracking-tight [&_h1]:text-gray-950 [&_h2]:mb-4 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:leading-tight [&_h2]:tracking-tight [&_h2]:text-gray-950 [&_h3]:mb-3 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:leading-snug [&_h3]:text-gray-900 [&_p]:mb-5 [&_p]:whitespace-pre-wrap [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mb-2 [&_strong]:font-bold [&_strong]:text-gray-900 [&_a]:font-semibold [&_a]:text-blue-700 [&_a]:underline [&_a]:underline-offset-4 [&_blockquote]:my-8 [&_blockquote]:border-l-4 [&_blockquote]:border-blue-300 [&_blockquote]:pl-5 [&_blockquote]:italic [&_blockquote]:text-gray-700 [&_img]:mx-auto [&_img]:my-8 [&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-xl [&_picture]:my-8 [&_picture]:block [&_hr]:my-8 [&_hr]:border-gray-200"
+          />
+        ) : null}
         <ArticleComments
           locale={locale as BlogLocale}
           slug={slug}

@@ -153,10 +153,19 @@ export interface User {
  */
 export interface Post {
   id: number;
+  /**
+   * Champ traduit : choisissez Français ou Deutsch dans le sélecteur de langue en haut de l’admin.
+   */
   title: string;
   slug: string;
+  /**
+   * Champ traduit : choisissez Français ou Deutsch en haut de l’admin. Le résumé est facultatif.
+   */
   excerpt?: string | null;
-  content?: {
+  /**
+   * Champ traduit : choisissez Français ou Deutsch en haut de l’admin. Pour publier, ajoutez au moins un paragraphe, un bloc de code ou une image.
+   */
+  content: {
     root: {
       type: string;
       children: {
@@ -170,13 +179,13 @@ export interface Post {
       version: number;
     };
     [k: string]: unknown;
-  } | null;
+  };
   coverImage?: (number | null) | Media;
   /**
    * Use an existing public image path, for example /nextjs.png.
    */
   coverImageURL?: string | null;
-  category?: ('software' | 'nextjs') | null;
+  category?: ('software' | 'nextjs' | 'react' | 'devops') | null;
   publishedAt?: string | null;
   readingMinutes?: number | null;
   updatedAt: string;

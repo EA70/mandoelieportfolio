@@ -25,6 +25,66 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.article-content {
+  display: flow-root;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.article-content p,
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content ul,
+.article-content ol,
+.article-content blockquote {
+  display: block;
+  white-space: pre-wrap;
+}
+
+.article-content h1,
+.article-content h2,
+.article-content h3 {
+  color: #111827;
+  line-height: 1.2;
+}
+
+.article-content h1 {
+  margin-block: 2.5rem 1rem;
+  font-size: 1.875rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+}
+
+.article-content h2 {
+  margin-block: 2.5rem 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.article-content h3 {
+  margin-block: 2rem 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.article-content p {
+  margin-block: 0 1.25rem;
+  line-height: 1.75;
+}
+
 section {
   scroll-margin-top: 6rem; /* Correspond à 96px (soit la hauteur de la navbar + un peu d'espace) */
+}
+
+.article-content :not(pre) > code {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.375rem;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 0.125rem 0.375rem;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
 }

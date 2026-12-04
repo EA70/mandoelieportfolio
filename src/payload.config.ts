@@ -1,7 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { postgresAdapter } from "@payloadcms/db-postgres";
-import { lexicalEditor } from "@payloadcms/richtext-lexical";
+import { BlocksFeature, CodeBlock, lexicalEditor } from "@payloadcms/richtext-lexical";
 import sharp from "sharp";
 import { buildConfig } from "payload";
 import { Media } from "./collections/Media";
@@ -28,9 +28,34 @@ export default buildConfig({
       max: 5,
     },
   }),
-  editor: lexicalEditor(),
+  editor: lexicalEditor({
+    features: ({ defaultFeatures }) => [
+      ...defaultFeatures,
+      BlocksFeature({
+        blocks: [
+          CodeBlock({
+            defaultLanguage: "bash",
+            languages: {
+              bash: "Bash",
+              javascript: "JavaScript",
+              typescript: "TypeScript",
+              json: "JSON",
+              html: "HTML",
+              css: "CSS",
+              sql: "SQL",
+              shell: "Shell",
+              plaintext: "Plain Text",
+            },
+          }),
+        ],
+      }),
+    ],
+  }),
   localization: {
-    locales: ["fr", "de"],
+    locales: [
+      { label: "Français", code: "fr" },
+      { label: "Deutsch", code: "de" },
+    ],
     defaultLocale: "fr",
     fallback: false,
   },
