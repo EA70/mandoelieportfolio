@@ -62,6 +62,23 @@
     ],
     "present": "2025 - heute"
   },
+  "Reconversion": {
+    "eyebrow": "Meine Weiterentwicklung",
+    "titleStart": "Von der Webentwicklung zu",
+    "titleAccent": "Cloud und DevOps",
+    "focusTitle": "Code und die dahinterliegende Infrastruktur verbinden",
+    "intro": "Ich bin Webentwickler und entwickle Anwendungen, die sich an den Bedürfnissen ihrer Nutzer orientieren. Angesichts der schnellen Entwicklung künstlicher Intelligenz möchte ich meine Kenntnisse erweitern und besser verstehen, welche Systeme Anwendungen zuverlässig und skalierbar machen.",
+    "studies": "Systemadministration knüpft direkt an meinen bisherigen Weg an und gehört auch zu den Themen, die ich an der Universität studiere. Ich vertiefe meine Kenntnisse in Linux-Administration, Cloud und DevOps, um Entwicklung und Bereitstellung besser miteinander zu verbinden.",
+    "outlook": "Cloud und DevOps gewinnen in der IT zunehmend an Bedeutung. Ich möchte Produkte ganzheitlich begleiten – vom Code bis zur Infrastruktur, auf der sie laufen.",
+    "areasLabel": "Interessengebiete",
+    "portraitAlt": "Porträt von Elie, Webentwickler mit Schwerpunkt auf Cloud und DevOps",
+    "areas": {
+      "web": "Webentwicklung",
+      "systems": "Systemadministration",
+      "cloud": "Cloud",
+      "devops": "DevOps"
+    }
+  },
   "BusinessCTA": {
     "title": "Sie haben ein Projekt?",
     "action": "Lassen Sie uns sprechen",

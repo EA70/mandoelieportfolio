@@ -62,6 +62,23 @@
     ],
     "present": "2025 - Présent"
   },
+  "Reconversion": {
+    "eyebrow": "Mon évolution",
+    "titleStart": "Du développement web au",
+    "titleAccent": "cloud et au DevOps",
+    "focusTitle": "Relier le code aux infrastructures qui le font vivre",
+    "intro": "Je suis développeur web et je conçois des applications pensées pour leurs utilisateurs. Avec l’évolution rapide de l’intelligence artificielle, j’ai envie d’élargir mes compétences et de mieux comprendre les systèmes qui permettent à ces applications de fonctionner à grande échelle.",
+    "studies": "L’administration des systèmes s’inscrit naturellement dans mon parcours : c’est aussi un sujet que j’étudie à l’université. Je développe mes connaissances en administration Linux, en cloud et en pratiques DevOps pour mieux relier le développement à la mise en production.",
+    "outlook": "Le cloud et le DevOps prennent une place croissante dans l’informatique. Je souhaite contribuer à des produits de bout en bout, du code jusqu’à l’infrastructure qui les fait fonctionner.",
+    "areasLabel": "Domaines d’intérêt",
+    "portraitAlt": "Portrait d’Élie, développeur web en transition vers le cloud et le DevOps",
+    "areas": {
+      "web": "Développement web",
+      "systems": "Administration système",
+      "cloud": "Cloud",
+      "devops": "DevOps"
+    }
+  },
   "BusinessCTA": {
     "title": "Un projet en tête ?",
     "action": "Parlons-en maintenant",

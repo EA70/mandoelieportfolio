@@ -6,6 +6,7 @@ import Contact from "@/components/Contact";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
 import Technos from "@/components/Technos";
+import Reconversion from "@/components/Reconversion";
 
 export default async function Home({
   params,
@@ -23,6 +24,7 @@ export default async function Home({
       <About />
       <BlogSection cmsPosts={blogPosts} />
       <BusinessCTA />
+      <Reconversion />
       <Contact />
     </main>
   );

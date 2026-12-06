@@ -100,13 +100,26 @@ export default function Projects() {
                 {/* Visuel du Projet (Mockup) */}
                 <div className="lg:col-span-7 relative aspect-[16/10] bg-gray-50 border border-gray-100 rounded overflow-hidden shadow-sm group">
                   <div className="relative w-full h-full transition-transform duration-500 group-hover:scale-[1.02]">
-                    <Image
-                      src={project.image}
-                      alt={`Capture de ${project.title}`}
-                      fill
-                      sizes="(max-w-7xl) 100vw, 50vw"
-                      className="object-cover"
-                    />
+                    {project.image.endsWith(".mp4") ? (
+                      <video
+                        src={project.image}
+                        poster="/accessroot.png"
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        aria-label={`Vidéo du projet ${project.title}`}
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    ) : (
+                      <Image
+                        src={project.image}
+                        alt={`Capture de ${project.title}`}
+                        fill
+                        sizes="(max-w-7xl) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                    )}
                   </div>
                 </div>
               </motion.div>

@@ -76,13 +76,26 @@ export default function AllProjectsPage() {
               >
                 {/* Image du Projet */}
                 <div className="relative aspect-[16/10] w-full bg-gray-50 overflow-hidden border-b border-gray-100">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    sizes="(max-w-7xl) 33vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
+                  {project.image.endsWith(".mp4") ? (
+                    <video
+                      src={project.image}
+                      poster="/accessroot.png"
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      aria-label={`Vidéo du projet ${project.title}`}
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      sizes="(max-w-7xl) 33vw, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  )}
                 </div>
 
                 {/* Contenu Texte */}

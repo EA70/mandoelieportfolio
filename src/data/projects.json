@@ -1,25 +1,6 @@
 [
   {
     "id": 1,
-    "title": "bookVault",
-    "description": {
-      "fr": "Une plateforme digitale moderne dédiée aux passionnés de lecture. Gérez votre bibliothèque personnelle, découvrez de nouvelles œuvres et partagez vos avis au sein d'une communauté active.",
-      "de": "Eine moderne digitale Plattform für Lesebegeisterte. Verwalten Sie Ihre persönliche Bibliothek, entdecken Sie neue Werke und teilen Sie Ihre Meinung mit einer aktiven Community."
-    },
-    "tags": [
-      "Tailwind CSS",
-      "Node.js",
-      "Express",
-      "React",
-      "PostgreSQL"
-    ],
-    "image": "/bookvault.png",
-    "liveUrl": "https://bookvault-two.vercel.app/",
-    "githubUrl": "https://github.com/EA70/bookvault",
-    "featured": true
-  },
-  {
-    "id": 2,
     "title": "Clément Anguandia",
     "description": {
       "fr": "Portfolio d'un professionnel de la cybersécurité, présentant ses compétences, ses projets et ses réalisations dans le domaine de la sécurité informatique.",
@@ -31,26 +12,8 @@
       "TypeScript",
       "Portfolio"
     ],
-    "image": "/accessroot.png",
-    "liveUrl": "https://root-access-portfolio.vercel.app/",
-    "githubUrl": "https://github.com/EA70/root_access_portfolio",
-    "featured": true
-  },
-  {
-    "id": 3,
-    "title": "University Alarson",
-    "description": {
-      "fr": "Portfolio d'un professionnel de la cybersécurité, présentant ses compétences, ses projets et ses réalisations dans le domaine de la sécurité informatique.",
-      "de": "Portfolio eines Cybersicherheitsexperten mit Kompetenzen, Projekten und Erfolgen im Bereich IT-Sicherheit."
-    },
-    "tags": [
-      "Tailwind CSS",
-      "Next.js",
-      "TypeScript",
-      "Portfolio"
-    ],
-    "image": "/accessroot.png",
-    "liveUrl": "https://root-access-portfolio.vercel.app/",
+    "image": "/accessroot.mp4",
+    "liveUrl": "https://clementsec.com/de",
     "githubUrl": "https://github.com/EA70/root_access_portfolio",
     "featured": true
   }
